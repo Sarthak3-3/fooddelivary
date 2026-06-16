@@ -1,0 +1,27 @@
+{% extends 'store/base.html' %}
+{% block title %}Admin Dashboard | FoodExpress{% endblock %}
+{% block content %}
+<section class="section">
+    <h1>Admin Dashboard</h1>
+    <div class="stats-grid">
+        <div><strong>{{ total_users }}</strong><span>Total Users</span></div>
+        <div><strong>{{ total_orders }}</strong><span>Total Orders</span></div>
+        <div><strong>NRS {{ total_revenue }}</strong><span>Total Revenue</span></div>
+    </div>
+    <div class="dashboard-grid">
+        <div>
+            <h2>Most Popular Foods</h2>
+            {% for food in popular_foods %}
+                <p>{{ food.name }} <span>{{ food.order_count }} orders</span></p>
+            {% empty %}<p>No data yet.</p>{% endfor %}
+        </div>
+        <div>
+            <h2>Recent Orders</h2>
+            {% for order in recent_orders %}
+                <p>#{{ order.id }} {{ order.user.username }} <span>{{ order.status }}</span></p>
+            {% empty %}<p>No orders yet.</p>{% endfor %}
+        </div>
+    </div>
+    <a class="btn" href="/admin/">Open Django Admin</a>
+</section>
+{% endblock %}

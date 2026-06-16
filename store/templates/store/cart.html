@@ -1,0 +1,30 @@
+{% extends 'store/base.html' %}
+{% block title %}Cart | FoodExpress{% endblock %}
+{% block content %}
+<section class="section narrow">
+    <h1>Your Cart</h1>
+    {% for item in cart.items.all %}
+        <div class="cart-row">
+            <div>
+                <h3>{{ item.food.name }}</h3>
+                <p>NRS {{ item.food.price }} each</p>
+            </div>
+            <div class="qty">
+                <a href="{% url 'store:decrease_quantity' item.id %}">-</a>
+                <span>{{ item.quantity }}</span>
+                <a href="{% url 'store:increase_quantity' item.id %}">+</a>
+            </div>
+            <strong>NRS {{ item.subtotal }}</strong>
+            <a class="danger" href="{% url 'store:remove_cart_item' item.id %}">Remove</a>
+        </div>
+    {% empty %}
+        <p>Your cart is empty.</p>
+    {% endfor %}
+    {% if cart.items.exists %}
+        <div class="total-box">
+            <h2>Total: NRS {{ cart.total_price }}</h2>
+            <a class="btn" href="{% url 'store:checkout' %}">Checkout</a>
+        </div>
+    {% endif %}
+</section>
+{% endblock %}

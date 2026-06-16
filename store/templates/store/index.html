@@ -1,0 +1,48 @@
+{% extends 'store/base.html' %}
+{% block title %}Home | NepaliKhana{% endblock %}
+{% block content %}
+<section class="hero">
+    <div>
+        <p class="eyebrow">Kathmandu local delivery</p>
+        <h1>NepaliKhana brings warm Nepali meals to your door.</h1>
+        <p>Order momo, thakali khana, sekuwa, chowmein, and fresh local favorites from nearby restaurants.</p>
+        <a class="btn" href="{% url 'store:menu' %}">Browse Menu</a>
+    </div>
+</section>
+
+<section class="section">
+    <h2>Restaurants Near You</h2>
+    <div class="category-grid">
+        {% for restaurant in restaurants %}
+            <article class="category-card">
+                <span>{{ restaurant.name }}</span>
+                <small>{{ restaurant.address }}</small>
+                <small>Phone: {{ restaurant.phone }} | Rating: {{ restaurant.rating }}</small>
+            </article>
+        {% empty %}
+            <p>No restaurants yet. Run <strong>python manage.py seed_data</strong>.</p>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="section">
+    <h2>Categories</h2>
+    <div class="category-grid">
+        {% for category in categories %}
+            <a class="category-card" href="{% url 'store:menu' %}?category={{ category.id }}">
+                <span>{{ category.name }}</span>
+                <small>{{ category.description|default:"Fresh and tasty" }}</small>
+            </a>
+        {% empty %}
+            <p>No categories yet. Add some in Django Admin.</p>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="section">
+    <h2>Popular Foods</h2>
+    <div class="food-grid">
+        {% include 'store/partials/food_cards.html' with foods=foods %}
+    </div>
+</section>
+{% endblock %}

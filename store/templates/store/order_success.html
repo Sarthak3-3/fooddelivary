@@ -1,0 +1,11 @@
+{% extends 'store/base.html' %}
+{% block title %}Order Confirmed | FoodExpress{% endblock %}
+{% block content %}
+<section class="section narrow center">
+    <h1>Order Confirmed</h1>
+    <p>Your order #{{ order.id }} has been placed successfully.</p>
+    <p>Status: <strong>{{ order.status }}</strong></p>
+    <p>Total: <strong>NRS {{ order.total_amount }}</strong></p>
+    <a class="btn" href="{% url 'store:order_history' %}">View Order History</a>
+</section>
+{% endblock %}

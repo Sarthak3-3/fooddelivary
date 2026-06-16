@@ -1,0 +1,25 @@
+{% for food in foods %}
+<article class="food-card">
+    {% if food.image %}
+        <img src="{{ food.image.url }}" alt="{{ food.name }}">
+    {% else %}
+        <div class="food-placeholder">{{ food.name|first }}</div>
+    {% endif %}
+    <div class="food-body">
+        <div class="food-title">
+            <h3>{{ food.name }}</h3>
+            <span>★ {{ food.rating }}</span>
+        </div>
+        <p>{{ food.description|truncatewords:18 }}</p>
+        {% if food.restaurant %}
+            <p class="restaurant-line">{{ food.restaurant.name }} - {{ food.restaurant.address }}</p>
+        {% endif %}
+        <div class="food-actions">
+            <strong>NRS {{ food.price }}</strong>
+            <a class="btn-small" href="{% url 'store:add_to_cart' food.id %}">Add</a>
+        </div>
+    </div>
+</article>
+{% empty %}
+<p>No food items found.</p>
+{% endfor %}

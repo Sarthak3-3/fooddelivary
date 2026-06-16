@@ -1,0 +1,12 @@
+{% extends 'store/base.html' %}
+{% block title %}Profile | FoodExpress{% endblock %}
+{% block content %}
+<section class="section auth">
+    <form method="post" class="form-card">
+        <h1>Your Profile</h1>
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button class="btn">Save Profile</button>
+    </form>
+</section>
+{% endblock %}

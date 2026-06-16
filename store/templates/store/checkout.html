@@ -1,0 +1,21 @@
+{% extends 'store/base.html' %}
+{% block title %}Checkout | FoodExpress{% endblock %}
+{% block content %}
+<section class="section form-layout">
+    <div>
+        <h1>Checkout</h1>
+        <form method="post" class="form-card">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button class="btn">Place Order</button>
+        </form>
+    </div>
+    <aside class="summary">
+        <h2>Order Summary</h2>
+        {% for item in cart.items.all %}
+            <p>{{ item.food.name }} x {{ item.quantity }} <span>NRS {{ item.subtotal }}</span></p>
+        {% endfor %}
+        <h3>Total: NRS {{ cart.total_price }}</h3>
+    </aside>
+</section>
+{% endblock %}

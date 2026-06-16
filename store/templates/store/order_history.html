@@ -1,0 +1,18 @@
+{% extends 'store/base.html' %}
+{% block title %}Orders | FoodExpress{% endblock %}
+{% block content %}
+<section class="section narrow">
+    <h1>Order History</h1>
+    {% for order in orders %}
+        <div class="order-card">
+            <h3>Order #{{ order.id }} <span>{{ order.status }}</span></h3>
+            <p>{{ order.created_at|date:"M d, Y H:i" }} | NRS {{ order.total_amount }}</p>
+            {% for item in order.items.all %}
+                <small>{{ item.food_name }} x {{ item.quantity }}</small><br>
+            {% endfor %}
+        </div>
+    {% empty %}
+        <p>No orders yet.</p>
+    {% endfor %}
+</section>
+{% endblock %}

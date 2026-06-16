@@ -1,0 +1,22 @@
+{% extends 'store/base.html' %}
+{% block title %}Menu | NepaliKhana{% endblock %}
+{% block content %}
+<section class="section">
+    <div class="section-heading">
+        <h1>Menu</h1>
+        <form class="search-form" method="get">
+            <input type="search" name="q" placeholder="Search foods..." value="{{ query }}">
+            <select name="category">
+                <option value="">All categories</option>
+                {% for category in categories %}
+                    <option value="{{ category.id }}">{{ category.name }}</option>
+                {% endfor %}
+            </select>
+            <button class="btn-small">Search</button>
+        </form>
+    </div>
+    <div class="food-grid">
+        {% include 'store/partials/food_cards.html' with foods=foods %}
+    </div>
+</section>
+{% endblock %}
